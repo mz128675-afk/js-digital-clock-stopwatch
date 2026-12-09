@@ -1,0 +1,62 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --bg:#0b1220; --card:#121c30; --card2:#16233c; --text:#e8eef8; --muted:#93a4bd;
+  --cyan:#22d3ee; --teal:#2dd4bf; --amber:#fbbf24; --red:#f87171; --border:#223352;
+}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  background:radial-gradient(1000px 500px at 50% -10%,#16305c 0%,var(--bg) 60%);
+  color:var(--text); min-height:100vh; padding:28px 16px 20px;
+}
+.app{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.header{text-align:center}
+.header h1{font-size:clamp(1.6rem,5vw,2.3rem);letter-spacing:.5px}
+.header h1 span{color:var(--cyan)}
+.header p{color:var(--muted);margin-top:6px;font-size:.95rem}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);
+  border-radius:18px;padding:22px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.card-head h2{font-size:1.05rem;letter-spacing:.4px}
+.toggle{display:flex;background:#0b1526;border:1px solid var(--border);border-radius:999px;padding:3px}
+.toggle-btn{border:0;background:transparent;color:var(--muted);padding:5px 14px;border-radius:999px;
+  font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.toggle-btn.active{background:var(--cyan);color:#06222b}
+.clock-time{text-align:center;font-variant-numeric:tabular-nums;font-weight:700;
+  font-size:clamp(2.6rem,11vw,4.4rem);letter-spacing:2px;color:#fff;
+  text-shadow:0 0 26px rgba(34,211,238,.45)}
+.ampm{font-size:.32em;color:var(--cyan);margin-left:10px;letter-spacing:1px;vertical-align:super}
+.clock-date{text-align:center;color:var(--muted);margin-top:4px}
+.greeting{text-align:center;color:var(--teal);font-weight:600;margin-top:8px;min-height:1.2em}
+.status{font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--border);border-radius:999px;padding:4px 12px}
+.status.running{color:#06222b;background:var(--teal);border-color:var(--teal)}
+.status.paused{color:#2b1d02;background:var(--amber);border-color:var(--amber)}
+.sw-time{text-align:center;font-variant-numeric:tabular-nums;font-weight:700;
+  font-size:clamp(2.6rem,11vw,4.4rem);letter-spacing:2px;color:#fff}
+.controls{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:12px 26px;font:inherit;font-weight:700;font-size:1rem;
+  cursor:pointer;transition:transform .08s ease,filter .15s ease;min-width:118px}
+.btn:hover:not(:disabled){filter:brightness(1.1)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn-start{background:var(--teal);color:#04231d}
+.btn-start.pause{background:var(--amber);color:#2b1d02}
+.btn-lap{background:var(--cyan);color:#06222b}
+.btn-reset{background:#24365a;color:var(--text)}
+.hint{text-align:center;color:var(--muted);font-size:.82rem;margin-top:12px}
+kbd{background:#0b1526;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;
+  padding:1px 6px;font-family:inherit;font-size:.78rem}
+.laps-wrap{margin-top:18px}
+.laps-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.laps-head h3{font-size:.95rem}
+.lap-summary{color:var(--muted);font-size:.82rem}
+.laps{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+.laps th{text-align:left;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:1px;
+  padding:6px 8px;border-bottom:1px solid var(--border)}
+.laps td{padding:8px;border-bottom:1px solid #1b2a47}
+.laps tr.fastest td{color:var(--teal);font-weight:700}
+.laps tr.slowest td{color:var(--red)}
+.tag{font-size:.7rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.no-laps{text-align:center;color:var(--muted);margin-top:16px;font-size:.9rem}
+.footer{text-align:center;color:var(--muted);font-size:.82rem}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Clock + Stopwatch</title>
+<meta name="description" content="A live digital clock with 12/24-hour toggle and a stopwatch with lap times, built with HTML, CSS and JavaScript.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="header">
+    <h1>Digital Clock <span>+</span> Stopwatch</h1>
+    <p>Live time, and a stopwatch with lap times — plain HTML, CSS &amp; JavaScript.</p>
+  </header>
+
+  <section class="card clock-card" aria-label="Digital clock">
+    <div class="card-head">
+      <h2>🕐 Clock</h2>
+      <div class="toggle" role="group" aria-label="Hour format">
+        <button id="fmt12" type="button" class="toggle-btn active">12h</button>
+        <button id="fmt24" type="button" class="toggle-btn">24h</button>
+      </div>
+    </div>
+    <div class="clock-time"><span id="clockTime">--:--:--</span><span id="clockAmpm" class="ampm"></span></div>
+    <p id="clockDate" class="clock-date">—</p>
+    <p id="greeting" class="greeting"></p>
+  </section>
+
+  <section class="card stopwatch-card" aria-label="Stopwatch">
+    <div class="card-head">
+      <h2>⏱️ Stopwatch</h2>
+      <span id="swStatus" class="status">Ready</span>
+    </div>
+    <div id="swTime" class="sw-time">00:00.00</div>
+    <div class="controls">
+      <button id="startBtn" type="button" class="btn btn-start">▶ Start</button>
+      <button id="lapBtn" type="button" class="btn btn-lap" disabled>⚑ Lap</button>
+      <button id="resetBtn" type="button" class="btn btn-reset" disabled>↺ Reset</button>
+    </div>
+    <p class="hint">Keyboard: <kbd>Space</kbd> start / pause · <kbd>L</kbd> lap · <kbd>R</kbd> reset</p>
+
+    <div id="lapsWrap" class="laps-wrap" hidden>
+      <div class="laps-head">
+        <h3>Laps <span id="lapCount"></span></h3>
+        <span id="lapSummary" class="lap-summary"></span>
+      </div>
+      <table class="laps">
+        <thead><tr><th>Lap</th><th>Lap time</th><th>Total</th><th></th></tr></thead>
+        <tbody id="lapBody"></tbody>
+      </table>
+    </div>
+    <p id="noLaps" class="no-laps">No laps yet — press <strong>Start</strong>, then <strong>Lap</strong> to record one.</p>
+  </section>
+
+  <footer class="footer">Built by Mirza Zubair · HTML · CSS · JavaScript</footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
